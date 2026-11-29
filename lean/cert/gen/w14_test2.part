@@ -1,0 +1,38 @@
+
+def NN : Nat := 510510
+def PRR : List Nat := [2,3,5,7,11,13,17]
+
+def grpC (g : Nat × Nat × List Nat) : List (List Nat) :=
+  let (p, a, f0) := g
+  let cls := clsOf NN PRR 14 p Lb14
+  let raw := rawChunk NN PRR 14 p cls a f0 0 BIG 0 BIG
+  ((msortD (raw.map fun g => (pack g, g))).map (·.2)).filter (candOk NN PRR p a f0)
+
+def runAll : IO Unit := do
+  let G := allF0 NN PRR 14
+  IO.println s!"groups {G.length}"
+  let mut tot := 0
+  let mut keys : List (Nat × List Nat) := []
+  let mut bad := 0
+  for g in G do
+    let (p, a, f0) := g
+    let C := grpC g
+    let cls := clsOf NN PRR 14 p Lb14
+    -- both checks of the candidate set
+    unless candCompl NN PRR 14 p cls a f0 C 0 BIG 0 BIG && candSound NN PRR p a f0 C 0 C.length do
+      bad := bad + 1
+    let t := tupJob NN PRR 14 p a f0 C [] 0 BIG
+    if p == 7 && a == 1 then
+      let sp := Split.node [1, 2] [.job, .node [3] [.job, .job], .job]
+      let ok := sp.wf 6 1 0 BIG
+      let jobs := sp.jobs [] 0 BIG
+      let t2 := jobs.flatMap fun j => tupJob NN PRR 14 p a f0 C j.1 j.2.1 j.2.2
+      IO.println s!"split wf {ok} jobs {jobs.length} |C| {C.length} tuples {t.length} split-tuples {t2.length} same-multiset {(msortD (t.map fun h => (pack h, h))).length == (msortD (t2.map fun h => (pack h, h))).length}"
+    if !t.isEmpty then IO.println s!"p {p} a {a} f0 {f0} |C| {C.length} tuples {t.length}"
+    tot := tot + t.length
+    keys := keys ++ t.map (canonKey NN)
+  let cl := (msortD keys).map (·.2)
+  IO.println s!"TOTAL tuples {tot}  classes {cl.length}  equal-to-C14 {cl == C14}  bad-groups {bad}"
+  let cs := C14.map fun l => pack l.reverse
+  IO.println s!"canonPk all {cs.all (canonPk NN 14)}  covChunk {covChunk (keys.map (·.1)) 0 none (C14.map pack)}  strictSorted {strictSorted (C14.map pack)}"
+#eval runAll

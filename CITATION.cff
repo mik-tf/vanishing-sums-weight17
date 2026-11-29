@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete"
+type: software
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+version: "1.0"
+doi: "PENDING"
+date-released: "2026-11-29"
+repository-code: "https://github.com/mik-tf/vanishing-sums-weight17"
+license: CC-BY-4.0
+keywords:
+  - vanishing sums of roots of unity
+  - minimal vanishing sums
+  - Lean 4
+  - Mathlib
+  - formal verification

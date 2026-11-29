@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VanishingSums.weight17_count",
+    "VanishingSums.classes17_length",
+    "VanishingSums.classes17_sound",
+    "VanishingSums.classes17_distinct",
+    "VanishingSums.classes17_complete"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

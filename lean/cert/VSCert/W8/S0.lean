@@ -1,0 +1,18 @@
+import VanishingSums.T9c
+import VSCert.W8.Data
+open VanishingSums VanishingSums.Search
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+set_option profiler true
+set_option profiler.threshold 1000
+
+namespace VSCert.W8
+
+def SJ_0 : List SJob := [{ p := 3, a := 1, f0 := F0_0, C := C_0, i0 := 0, i1 := 1 },
+ { p := 3, a := 2, f0 := F0_1, C := C_1, i0 := 0, i1 := 1 },
+ { p := 5, a := 1, f0 := F0_2, C := C_2, i0 := 0, i1 := 2 },
+ { p := 7, a := 1, f0 := F0_3, C := C_3, i0 := 0, i1 := 2 }]
+
+theorem sj_0 : SJ_0.all (sjobOK 510510 [2,3,5,7,11,13,17]) = true := by decide +kernel
+
+end VSCert.W8
