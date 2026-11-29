@@ -208,7 +208,7 @@ Related but different work: proof complexity of vanishing sums as a knapsack gen
 
 # Code and data {#p11.code}
 
-The code and data are archived at https://github.com/mik-tf/vanishing-sums-weight17 (the archived DOI is added in version 1.0.1): the Lean tree in `lean/` (generator in `lean/cert/gen`) and the comparison scripts with `classes17.txt` in `code/`. SHA-256 of `classes17.txt`: the value of Section 2. `code/sha_check.py` decodes the list from the Lean data module, computes the full SHA-256 and checks it against the value of Section 2; given the output of `vsr_exact.py`, it also compares the list with that of [P7] (Section 5, Comparison with [P7]). Licence: MIT for the code, CC BY 4.0 for the text and data.
+The code and data are archived at https://github.com/mik-tf/vanishing-sums-weight17 (DOI: 10.5281/zenodo.24663507): the Lean tree in `lean/` (generator in `lean/cert/gen`) and the comparison scripts with `classes17.txt` in `code/`. SHA-256 of `classes17.txt`: the value of Section 2. `code/sha_check.py` decodes the list from the Lean data module, computes the full SHA-256 and checks it against the value of Section 2; given the output of `vsr_exact.py`, it also compares the list with that of [P7] (Section 5, Comparison with [P7]). Licence: MIT for the code, CC BY 4.0 for the text and data.
 
 # Acknowledgements {#p11.ack .unnumbered}
 

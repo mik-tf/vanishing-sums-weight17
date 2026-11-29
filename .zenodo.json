@@ -18,7 +18,7 @@
     "formal verification"
   ],
   "license": "cc-by-4.0",
-  "version": "1.0",
+  "version": "1.0.1",
   "related_identifiers": [
     {
       "identifier": "https://github.com/mik-tf/vanishing-sums-weight17",
