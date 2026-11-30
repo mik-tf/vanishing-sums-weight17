@@ -1,7 +1,8 @@
 ---
 title: "A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete"
+description: "We prove in Lean 4 that the 8260 minimal vanishing sums of roots of unity of weight 17, found by an exact search in a companion paper, are the complete list up to rotation, two more than the earlier conjectural list. The Lean kernel checks the proof using only the standard axioms, and the archive holds the full Lean development and its build scripts."
 author: "Michaël Perreault"
-date: "2026-11-29"
+date: "2026-11-30"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -23,7 +24,7 @@ Mann [Man65] showed that a minimal vanishing sum, rotated to contain $1$, has te
 
 In our earlier paper [P7] we gave an exact search, built only from Mann's theorem and Proposition 2.3 of [CDK], that reproduces the sums of weights 2 to 16 and finds 8260 classes at weight 17 where the list of [CDK] has 8258. [WDR] reported 8260 at weight 17 earlier, as provisional and unproved; the contribution here is the proof. [P7] is a computation, and its code is checked only by comparison with other code. This paper replaces that trust by a proof checked by the Lean kernel: exact count at weight 17, soundness and completeness of the search at every smaller weight.
 
-**Result.** `weight17_count` has a proof checked by the Lean kernel (`lean/VanishingSums/Statement.lean`). There are exactly 8260 rotation classes of minimal vanishing sums of weight 17. To our knowledge, in the sources we could consult (Mathlib, the Archive of Formal Proofs, public Lean, Isabelle and Rocq code, and the papers citing [CDK]; the public Lean Zulip archive was searched only weakly, Section 6), no classification of minimal vanishing sums and no form of Mann's theorem has been formalised (Section 6).
+**Result.** `weight17_count` has a proof checked by the Lean kernel (`lean/VanishingSums/Statement.lean`). There are exactly 8260 rotation classes of minimal vanishing sums of weight 17. A search of Mathlib (commit fc4f59e), public Lean, Rocq and Isabelle code on GitHub (30 November 2026) and the Lean Zulip archive (to 25 October 2026) found no formalised classification of minimal vanishing sums and no form of Mann's theorem (Section 6).
 
 **Contents.** Section 2 quotes the Lean statement and says what a reader must trust. Section 3 gives the architecture. Section 4 corrects [P7]. Section 5 gives the build and its cost. Section 6 is prior work. Section 7 gives code and data.
 
@@ -194,7 +195,7 @@ The rows sum to 19,142 CPU seconds (about 5.3 CPU hours). They cover each weight
 
 The closest related work is the Zenodo record of Ward, Daugherty and Ryan [WDR]. It is informal (no machine checking, and its authors state that no independent review was made), and gives counts of minimal sums up to rotation to weight 16 and restricted conductor-210 enumerations to weight 27, and reports 8260 at weight 17 as provisional (Section 1).
 
-**Prior art.** The literature searches were last run on 2026-11-28. To our knowledge, in the sources we could consult, no classification of minimal vanishing sums at any weight and no form of Mann's theorem has been formalised in a proof assistant.
+**Prior art.** Searches of the sources below, run on 2026-11-28 (Mathlib, the Archive of Formal Proofs, GitHub code, the papers citing [CDK]) and on 2026-11-30 (Mathlib commit fc4f59e, GitHub code, the arXiv API, the Lean Zulip archive to 25 October 2026), found no classification of minimal vanishing sums at any weight and no form of Mann's theorem formalised in a proof assistant.
 
 **Sources.** The sources were Mathlib (the pinned revision and the master of 2026-11-28), the Archive of Formal Proofs (topic lists, entry names and a full-text search of a development mirror, not the abstracts of all entries), public GitHub code in Lean, Isabelle and Rocq, web searches for MathComp, HOL Light and Metamath, and the papers citing [CDK] (abstracts; full text not consulted). Two of the citing papers repeat the list of [CDK] to weights 20 and 21 as known.
 
@@ -202,7 +203,7 @@ The closest related work is the Zenodo record of Ward, Daugherty and Ryan [WDR].
 
 **Mathlib.** Complementary work is under way: the open Mathlib pull request 38606 [ML38606] prepares the library for a formalisation of the structure theorem of Lam and Leung [LL00] on vanishing sums, which says which weights occur. Our result is of a different kind, the complete list of minimal classes at one weight, and the two fit together.
 
-The public Lean Zulip archive has no server side search, so that check is weak, and a search with a login was not made. We make no priority claim. The contribution is the formal proof, not the count.
+A search of the public Lean Zulip archive (every topic, messages to 25 October 2026) for vanishing sums, sums of roots of unity, Mann's theorem, Lam and Leung, Christie and Dykema, and the weight 17 count found no earlier formalisation or discussion of this classification. We make no priority claim. The contribution is the formal proof, not the count.
 
 Related but different work: proof complexity of vanishing sums as a knapsack generalisation, Bonacina, Galesi and Lauria [BGL23], with no proof assistant.
 

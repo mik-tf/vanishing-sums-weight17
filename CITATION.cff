@@ -7,9 +7,9 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-version: "1.0.1"
+version: "1.0.2"
 doi: "10.5281/zenodo.24663507"
-date-released: "2026-11-29"
+date-released: "2026-11-30"
 repository-code: "https://github.com/mik-tf/vanishing-sums-weight17"
 license: CC-BY-4.0
 keywords:
