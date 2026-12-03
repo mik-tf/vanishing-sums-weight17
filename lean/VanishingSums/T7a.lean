@@ -5,8 +5,7 @@ import VanishingSums.Cert
 import VanishingSums.T12
 
 /-!
-# M3/M4, item T7a: the toolkit for the completeness proof
-(`research/vanishing-sums/t7-strategy.md`, Section 2.1 and Section 5.5, brief 1)
+# Item T7a: the toolkit for the completeness proof
 
 * discrete logarithm `lg` and exponent list `ex` of a multiset of `N`-th roots of unity;
 * rotation lemmas, `minimal_card_two`, `weight_two_class`, `normal_form_p_ne_two`;

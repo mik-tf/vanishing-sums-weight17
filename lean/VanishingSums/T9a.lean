@@ -1,7 +1,7 @@
 import VanishingSums.Search
 import VanishingSums.Defs
 
-/-! M4 T9a: pack/unpack round trip, see m4-design.md.
+/-! T9a: pack/unpack round trip.
 
 `pack l = foldl (fun a x => a * 2^19 + x) l.length l`, so the last entry of `l` is the lowest digit
 and `unpack l.length (pack l) = l.reverse` (no hypothesis on the length digit is needed, the

@@ -4,7 +4,7 @@ import VanishingSums.Reduction
 import VanishingSums.Weight4
 
 /-!
-# P4a `normal_form'` (Step 1 of paper 7, Proposition 3)
+# P4a `normal_form'` (Step 1 of [Per26], Proposition 3)
 
 Proof of the statement of `normal_form` in `P34.lean`. Strong induction on the squarefree
 exponent `n` of `mann_reduction'`: split by cosets of `μ_m` (`n = p m`, `p` the top prime); if the

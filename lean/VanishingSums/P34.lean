@@ -6,16 +6,16 @@ import VanishingSums.P4bProof
 import VanishingSums.P4aProof
 
 /-!
-# P3 and P4: statements for the search proofs (M2 design, 2026-11-27)
+# P3 and P4: statements for the search proofs
 
-Design: `research/vanishing-sums/p34-design.md`. Statements; bodies close with the primed proofs in P3Proof, P4aProof, P4bProof.
+Statements; bodies close with the primed proofs in P3Proof, P4aProof, P4bProof.
 
 * P3 = [CDK, Proposition 2.3] (i) to (iii), split into the two directions the search needs:
   `minimal_of_criteria` (soundness of an accepted tuple) and `criteria_of_minimal`
   (completeness: the normal form of a minimal sum passes the tests).
-* P4 = paper 7, Proposition 3, as its two pure-math pieces: `normal_form` (Step 1) and
+* P4 = [Per26], Proposition 3, as its two pure-math pieces: `normal_form` (Step 1) and
   `split_minimal` (Step 3). The enumeration itself (Steps 2 and 4, canonical forms, exponents
-  mod `N17`) belongs to the M3 search proof, not here.
+  mod `N17`) belongs to the search proof, not here.
 
 CDK state Proposition 2.3 with `p` the top prime of the order of `h`. Without that, the
 "only if" direction is false: `p = 3`, `m = 2`, `f₀ = {1, -1}`, `f₁ = f₂ = 0` gives the minimal
@@ -55,7 +55,7 @@ theorem criteria_of_minimal (p m : ℕ) (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 
     ¬ ∃ z : ℂ, ∀ j, ∃ t ≤ f j, t ≠ 0 ∧ t ≠ f j ∧ t.sum = z := by
   exact criteria_of_minimal' p m hp hpm hm ζp hζp f hf hne hmin
 
-/-! ## P4: generation (paper 7, Proposition 3), the pure-math pieces -/
+/-! ## P4: generation ([Per26], Proposition 3), the pure-math pieces -/
 
 /-- P4a, Step 1 (normal form). Every minimal vanishing sum is a rotation of `∑ ζp^j f_j` for a
 prime `p ≤ weight`, for EVERY primitive `p`-th root `ζp`, with all terms of every `f j` in
@@ -75,7 +75,7 @@ theorem normal_form (s : Multiset ℂ) (hs : IsMinimalVanishing s) :
 and `g` has no vanishing proper nonempty subsum, then `f₀ - g` splits into minimal vanishing
 sums `Yᵢ = Pᵢ - Qᵢ` with the `Pᵢ` partitioning `f₀`, the `Qᵢ` partitioning `g`, and every `Pᵢ`
 nonempty (each `Yᵢ` meets `f₀`). The weight bound `card Yᵢ ≤ w - (p - 2) a` and "terms in
-`μ_{lcm(2, m')}`" are arithmetic on top of this, done in M3. -/
+`μ_{lcm(2, m')}`" are arithmetic on top of this, done in the search proof. -/
 theorem split_minimal (f₀ g : Multiset ℂ) (hf₀ : IsSorou f₀) (hg : IsSorou g)
     (hval : g.sum = f₀.sum) (hnz : g.sum ≠ 0)
     (hii : ∀ t ≤ g, t ≠ 0 → t ≠ g → t.sum ≠ 0) :

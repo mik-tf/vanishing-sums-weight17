@@ -1,8 +1,8 @@
 /-!
-# M3: the computable search (copied from `Proto.lean`, which is left as is)
+# The computable search (copied from `Proto.lean`, which is left as is)
 
 Core-Lean definitions only: no Mathlib anywhere in the import closure (so piece modules load fast).
-`unpack` is defined here, in namespace `VanishingSums`, and `Defs` uses it (one definition). Design: `research/vanishing-sums/m3-design.md`. The only change from
+`unpack` is defined here, in namespace `VanishingSums`, and `Defs` uses it (one definition). The only change from
 `Proto.lean`: `kron` is generic in the multiplication (`Int` here, `ℂ` in the proofs), same body.
 -/
 
@@ -217,8 +217,8 @@ def searchUpTo (N : Nat) (PR : List Nat) (W : Nat) : List (Nat × List (List Nat
 def counts (N : Nat) (PR : List Nat) (W : Nat) : List (Nat × Nat) :=
   (searchUpTo N PR W).map fun tc => (tc.2.length, tc.1)
 
-/-! ## The timing test (plan M3 kill test): weights 2..12 in `μ_2310`, kernel only.
-Expected (paper 7 log `vsr_exact_w17.log`, Poonen-Rubinstein): classes 1,1,0,1,1,3,3,4,6,18,69
+/-! ## The timing test (kill test): weights 2..12 in `μ_2310`, kernel only.
+Expected ([Per26] log `vsr_exact_w17.log`, Poonen-Rubinstein): classes 1,1,0,1,1,3,3,4,6,18,69
 (107 in all), accepted tuples 1,1,0,1,4,7,10,16,26,82,340 (Python counts 0 at weight 2, where it adds `{1,-1}` outside the tuple loop). -/
 
 

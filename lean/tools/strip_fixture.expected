@@ -1,0 +1,1 @@
+def a : Nat := 1 def b : String := "text -- not a comment /- nor this -/ end" def c : Char := '-' def d : String := "escaped \" quote -- still string" def e := 'x' def f' (h' : Nat) : Nat := h' def g : String := r#"raw "-- not a comment" /- either"# def h : Char := '\''

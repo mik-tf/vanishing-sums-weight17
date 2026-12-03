@@ -1,7 +1,7 @@
 import VanishingSums.Cert
 open VanishingSums.Search
 
--- M4 generator (interpreter over Cert.lean; NOT a lakefile root).
+-- Generator (interpreter over Cert.lean; NOT a lakefile root).
 -- Run: lake env lean cert/gen/gen.lean > gen_wNN.out   (max weight WMAX below, set by mkgen.sh)
 -- Output lines (parsed by mkcert.py): WEIGHT, LP, GRP, C, PB, PBC, NODE, T, ENDGRP, CLS, TOTAL.
 

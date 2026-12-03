@@ -9,8 +9,7 @@ import VanishingSums.T7a
 import VanishingSums.T7b
 
 /-!
-# M3, item T7c: one block is an `ecand` output; all blocks give a raw candidate
-(`research/vanishing-sums/t7-strategy.md`, Section 2.4, 2.5 and Section 5, brief 4)
+# Item T7c: one block is an `ecand` output; all blocks give a raw candidate
 
 * `piece_mem`: for a block `P` of `f0` and the matching piece `Q` of `g` with `P - Q` minimal
   vanishing, `Q` is (up to permutation) an output of `ecand` on the lower classes `cls`.

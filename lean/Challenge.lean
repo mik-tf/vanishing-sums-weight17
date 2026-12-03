@@ -41,7 +41,7 @@ def IsSorou (s : Multiset ℂ) : Prop := ∀ z ∈ s, IsRootOfUnity z
 /-- Weight = number of terms, counted with multiplicity. -/
 def weight (s : Multiset ℂ) : ℕ := Multiset.card s
 
-/-- Minimal vanishing ([CDK, Section 2]; paper 7, Section 2): a nonempty sorou with value 0
+/-- Minimal vanishing ([CDK, Section 2]; [Per26], Section 2): a nonempty sorou with value 0
 such that no proper nonempty sub-multiset has value 0. -/
 def IsMinimalVanishing (s : Multiset ℂ) : Prop :=
   IsSorou s ∧ s ≠ 0 ∧ s.sum = 0 ∧

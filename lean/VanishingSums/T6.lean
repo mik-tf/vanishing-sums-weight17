@@ -2,8 +2,8 @@ import Mathlib
 import VanishingSums.Defs
 import VanishingSums.Search
 
-/-! M3 T6 (part a): completeness and soundness of the generic enumerators `cwr`, `setParts`,
-`prodCands`. See m3-design.md Section 3. -/
+/-! T6 (part a): completeness and soundness of the generic enumerators `cwr`, `setParts`,
+`prodCands`. -/
 
 namespace VanishingSums.Search
 

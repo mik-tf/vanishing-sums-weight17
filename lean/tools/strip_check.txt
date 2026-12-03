@@ -1,0 +1,27 @@
+lean/cert/gen/gen.lean equal after comment strip
+lean/Challenge.lean equal after comment strip
+lean/lakefile.lean DIFFERS
+lean/VanishingSums/Cert.lean equal after comment strip
+lean/VanishingSums/Defs.lean equal after comment strip
+lean/VanishingSums/P34.lean equal after comment strip
+lean/VanishingSums/P4aProof.lean equal after comment strip
+lean/VanishingSums/P4bProof.lean equal after comment strip
+lean/VanishingSums/Proto.lean equal after comment strip
+lean/VanishingSums/Reduction.lean equal after comment strip
+lean/VanishingSums/Search.lean equal after comment strip
+lean/VanishingSums/Statement.lean equal after comment strip
+lean/VanishingSums/T12.lean equal after comment strip
+lean/VanishingSums/T3.lean equal after comment strip
+lean/VanishingSums/T4.lean equal after comment strip
+lean/VanishingSums/T5.lean equal after comment strip
+lean/VanishingSums/T6b.lean equal after comment strip
+lean/VanishingSums/T6c.lean equal after comment strip
+lean/VanishingSums/T6.lean equal after comment strip
+lean/VanishingSums/T7a.lean equal after comment strip
+lean/VanishingSums/T7b.lean equal after comment strip
+lean/VanishingSums/T7c.lean equal after comment strip
+lean/VanishingSums/T7d.lean equal after comment strip
+lean/VanishingSums/T9a.lean equal after comment strip
+lean/VanishingSums/T9b.lean equal after comment strip
+lean/VanishingSums/T9c.lean equal after comment strip
+lean/VanishingSums/Weight4.lean equal after comment strip

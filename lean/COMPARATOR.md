@@ -14,23 +14,23 @@ warnings in the output are from `Challenge.lean` only, as designed.
 Theorems checked: `VanishingSums.weight17_count`, `classes17_length`, `classes17_sound`,
 `classes17_distinct`, `classes17_complete`.
 
-Command (run in a project copy with real files in `.lake/packages`, as the sandbox cannot follow a symlink):
+Command (from the log; the launch line of this run was not kept):
 
-    export LEAN_NUM_THREADS=1
-    nice -n 19 taskset -c 0-2 timeout 43200 /usr/bin/time -v lake comparator --config comparator.json
+    lake comparator --config comparator.json
 
-Host: a build server with 247 GB RAM, shared with other users, at most 3 cores, one thread per Lean process.
+It was run in a project copy with real files in `.lake/packages`.
 
-Record (the clean rerun, 2026-11-29 10:58 to 15:05 UTC):
+Host: a build server with 247 GiB RAM, shared with other users.
+
+Record (the rerun, 2026-11-29 10:58 to 15:05 UTC):
 * Result: "nanoda kernel accepts the solution", "Lean default kernel accepts the solution",
   "Your solution is okay!". Exit status 0.
 * Wall 4 h 7 min 17 s. `/usr/bin/time -v` on `lake` reports 22.1 s user + 1.3 s sys and 519 MB peak RSS;
   it counts only the lake process, not the sandboxed kernel children, so it understates the work. The
-  comparator replays the whole development (19218 jobs, almost all replays) in both kernels.
+  Solution build step of the log has 19218 Lake jobs; it lists 433 'Replayed', 37 'Ran' and none 'Built'. The run exports the five theorems above (with the three axioms and Lean built-ins); the exporter writes each of them together with the declarations it uses, and both kernels accept that export.
 * Before it, the tree was rebuilt after the comment-only change to `Defs.lean` (4d1a930), 01:07 to 06:02 UTC,
-  about 4 h 55 min wall: 14998.7 s user + 2351.2 s sys (about 4.8 h CPU), peak RSS 15109112 kB (14.4 GiB,
-  `VSCert.Final`). The six modules downstream of `Defs` were rebuilt; the rest were reused from the clean build
-  recorded in `STATUS.md`.
+  about 4 h 55 min wall: 14998.7 s user + 2351.2 s sys, the sum over the 27 build steps and the axiom check (about 4.8 h CPU), peak RSS 15109112 kB (14.4 GiB,
+  `VSCert.Final`). 480 of the 485 modules were rebuilt; `Search`, `Data.C17`, `Cert` and `W2.Data` were already built when that run started, and `Proto` was built in none of the runs we have logs of.
 * Axioms (`AxiomCheck.lean`): weight17_count, classes17_sound, classes17_distinct, classes17_complete,
   mann_reduction, cdk_prop23_vanish: propext, Classical.choice, Quot.sound; classes17_weight: propext,
   Quot.sound; N17_eq, classes17_length: propext. No `sorryAx`, no `Lean.ofReduceBool`.

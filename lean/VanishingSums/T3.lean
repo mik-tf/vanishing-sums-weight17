@@ -2,7 +2,7 @@ import VanishingSums.Search
 import VanishingSums.Defs
 
 /-!
-# M3, lemma T3 (`research/vanishing-sums/m3-design.md`, Section 3)
+# Lemma T3
 
 `canonKey N S` is a canonical form of `S` up to rotation mod `N`.
 

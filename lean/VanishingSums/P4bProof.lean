@@ -2,7 +2,7 @@ import Mathlib
 import VanishingSums.Defs
 
 /-!
-# P4b `split_minimal'` (Step 3 of paper 7, Proposition 3)
+# P4b `split_minimal'` (Step 3 of [Per26], Proposition 3)
 
 Proof of the statement of `split_minimal` in `P34.lean`. General split first (`split_aux`, no
 (ii) needed), then `Pᵢ ≠ 0` from (ii).

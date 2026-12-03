@@ -7,8 +7,7 @@ import VanishingSums.P34
 import VanishingSums.T7a
 
 /-!
-# M3, item T7b: list helpers and the normal form in exponents
-(`research/vanishing-sums/t7-strategy.md`, Section 2.2 and Section 5.5, brief 2)
+# Item T7b: list helpers and the normal form in exponents
 
 * `shiftL_congr`, `msDiff_complete`, `forall₂_perm`: list helpers;
 * `nf_exps`: the normal form (P4a) with P3b applied, read as exponent lists `F j = ex ζ N17 (f j)`.

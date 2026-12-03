@@ -7,8 +7,7 @@ import VanishingSums.T6
 import VanishingSums.T7a
 
 /-!
-# M4, item T6b: completeness of `dfsH`, `reachTab`, and the split tree
-(`research/vanishing-sums/t7-strategy.md` Section 5.3, `m4-design.md` Section 3 row T6b)
+# Item T6b: completeness of `dfsH`, `reachTab`, and the split tree
 
 * `tupleH`, `interAll`, `mem_reachTab`, `interAll_nil`, `ofExps_tupleH`;
 * `dfsH_complete`, `dfsJob_full` (the unsplit job is `dfsH`);

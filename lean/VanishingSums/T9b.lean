@@ -5,7 +5,7 @@ import VanishingSums.Cert
 import VanishingSums.T4
 
 /-!
-# M4, item T9b: coverage chunks give key-set equality
+# Item T9b: coverage chunks give key-set equality
 
 `msortD_mem`, `msortD_cover` (no length hypothesis), then `covChunk_iff`, `covers_all`, the form
 `weight_step` uses: if the chunks of `ts` (starting at `0`) all pass `covChunk`, then

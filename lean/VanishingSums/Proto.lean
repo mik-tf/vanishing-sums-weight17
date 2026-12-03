@@ -1,10 +1,10 @@
 /-!
-# M3 prototype: the Paper 7 search as a computable Lean function, for kernel timing
+# Prototype: the missing-types search as a computable Lean function, for kernel timing
 
 NOT in the lakefile roots. Core Lean only (no Mathlib), so `lean Proto.lean` measures the kernel
-and nothing else. Design: `research/vanishing-sums/m3-design.md`.
+and nothing else.
 
-Mirrors `paper/code/vsr_exact.py` (`search_weight`), Steps 1 to 4 of paper 7 Section 3:
+Mirrors `paper/code/vsr_exact.py` (`search_weight`), Steps 1 to 4 of [Per26], Section 3:
 roots are exponents mod `N` (product of the primes `≤ W`); values are exact integer vectors in the
 tensor basis `∏ ω_q^{c_q}` (`0 ≤ c_q ≤ q - 2`) of `ℤ[ζ_m]`, `m` squarefree, with
 `ω_q^{q-1} = -(1 + … + ω_q^{q-2})`. Multisets are sorted lists. Every function is structural
@@ -211,8 +211,8 @@ def searchUpTo (N : Nat) (PR : List Nat) (W : Nat) : List (Nat × List (List Nat
 def counts (N : Nat) (PR : List Nat) (W : Nat) : List (Nat × Nat) :=
   (searchUpTo N PR W).map fun tc => (tc.2.length, tc.1)
 
-/-! ## The timing test (plan M3 kill test): weights 2..12 in `μ_2310`, kernel only.
-Expected (paper 7 log `vsr_exact_w17.log`, Poonen-Rubinstein): classes 1,1,0,1,1,3,3,4,6,18,69
+/-! ## The timing test (kill test): weights 2..12 in `μ_2310`, kernel only.
+Expected ([Per26] log `vsr_exact_w17.log`, Poonen-Rubinstein): classes 1,1,0,1,1,3,3,4,6,18,69
 (107 in all), accepted tuples 1,1,0,1,4,7,10,16,26,82,340 (Python counts 0 at weight 2, where it adds `{1,-1}` outside the tuple loop). -/
 
 theorem counts12 :

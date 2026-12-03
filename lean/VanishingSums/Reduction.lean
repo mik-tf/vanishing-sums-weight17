@@ -2,7 +2,7 @@ import Mathlib
 import VanishingSums.Defs
 
 /-!
-# M2: pure-math reduction lemmas (P1 to P4)
+# Pure-math reduction lemmas (P1 to P4)
 
 Proofs of the statements in `Statement.lean` (its frozen theorems are closed with these lemmas).
 -/
@@ -431,7 +431,7 @@ theorem mann_reduction' (s : Multiset ℂ) (hs : IsMinimalVanishing s) (h1 : (1 
     rw [hc, mul_assoc, Nat.mul_div_cancel_left _ hp.pos]
   rw [this]; exact dvd_mul_right _ _
 
-/-- The elementary step of review-m1: squarefree with all primes `≤ 17` divides `510510`. -/
+/-- The elementary step of the review: squarefree with all primes `≤ 17` divides `510510`. -/
 theorem squarefree_dvd_N17 (n : ℕ) (hsq : Squarefree n) (h : ∀ p : ℕ, p.Prime → p ∣ n → p ≤ 17) :
     n ∣ N17 := by
   have hsub : n.primeFactors ⊆ ({2, 3, 5, 7, 11, 13, 17} : Finset ℕ) := by

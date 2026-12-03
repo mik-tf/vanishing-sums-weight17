@@ -8,7 +8,7 @@ import VanishingSums.T7a
 import VanishingSums.P34
 
 /-!
-# M4, lemma T5' (`research/vanishing-sums/m4-design.md`, Sections 1.3 and 3)
+# Lemma T5'
 
 `tupJob_sound`: every tuple `h` emitted by `tupJob` (hence by any `dfsJob` or `dfsH` call inside
 it), for a candidate list `C` all of whose members pass `candOk`, is a minimal vanishing sum of

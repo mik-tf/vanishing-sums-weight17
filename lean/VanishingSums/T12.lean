@@ -4,7 +4,7 @@ import VanishingSums.Search
 import VanishingSums.Reduction
 
 /-!
-# M3, lemmas T1 and T2 (`research/vanishing-sums/m3-design.md`, Section 3)
+# Lemmas T1 and T2
 
 * T2 (`subRows_spec`, `hasVP_iff`, `properKeys_spec`): the rows of `subRows` are exactly the
   `(msVec t, |t|)` of sub-multisets `t` of `S`. Holds for every list `S` (sortedness is only for

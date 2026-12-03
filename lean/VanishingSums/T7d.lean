@@ -11,8 +11,7 @@ import VanishingSums.T7b
 import VanishingSums.T7c
 
 /-!
-# M3, item T7d: `tupJob_complete` (T7'), the last step of the completeness proof
-(`research/vanishing-sums/t7-strategy.md`, Section 5)
+# Item T7d: `tupJob_complete` (T7'), the last step of the completeness proof
 
 * `rawFull` (Section 5.1), `keyFn` (the claimed-key function `tupJob` uses).
 * `candOk_of`, `f0Ok_of`, `mem_allF0`: the checks of `Cert` accept the true data.

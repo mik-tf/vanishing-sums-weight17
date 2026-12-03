@@ -4,7 +4,7 @@ open Lake DSL
 package vanishing_sums where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
--- Same Mathlib pin as keiper-li-sign-runs (fc4f59e5, tag v4.36.0).
+-- Mathlib pin: fc4f59e5, tag v4.36.0.
 require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.36.0"
 
 @[default_target] lean_lib VanishingSums where

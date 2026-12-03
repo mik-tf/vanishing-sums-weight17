@@ -1,8 +1,8 @@
-"""SHA-256 reader's check for the weight 17 class list (Paper 11).
+"""SHA-256 reader's check for the weight 17 class list (the weight 17 proof).
 
 Usage (from this directory):
-  python3 -I vsr_exact.py 17 w17.json          # Paper 7's exact search, about 5 s
-  python3 -I sha_check.py w17.json             # compare with Paper 7's list
+  python3 -I vsr_exact.py 17 w17.json          # the missing-types paper's exact search, about 5 s
+  python3 -I sha_check.py w17.json             # compare with the missing-types paper's list
   python3 -I sha_check.py                      # Lean literal only
   python3 -I sha_check.py --out PATH [w17.json]  # write the class list to PATH instead of
                                                # classes17.txt beside this script (for a
@@ -12,7 +12,7 @@ Parses ../lean/VanishingSums/Data/C17.lean, decodes each packed class with the
 MSB-first unpack of Search.lean (c = pack l.reverse, base 2^19, length prefix, so the
 digits from the top give l), renders classes17.txt (one class per line, 17 exponents
 separated by spaces, LF), checks its SHA-256 against EXPECTED, and compares with the
-list rendered from Paper 7's vsr_exact output. Exits nonzero on any mismatch.
+list rendered from the missing-types paper's vsr_exact output. Exits nonzero on any mismatch.
 """
 import hashlib, json, os, re, sys
 
@@ -66,17 +66,17 @@ def main():
         print('MISMATCH with recorded SHA-256', EXPECTED); rc = 1
     if args:
         d = json.load(open(args[0]))
-        p7 = [sorted(x) for x in d['classes'][str(W)]]
-        t7 = render(p7)
-        print('paper 7 count', len(p7), 'sha256 rendered', sha(t7))
-        same_order = t7 == text
-        same_set = sorted(t7.splitlines()) == sorted(text.splitlines())
+        other_list = [sorted(x) for x in d['classes'][str(W)]]
+        other_text = render(other_list)
+        print('missing-types list count', len(other_list), 'sha256 rendered', sha(other_text))
+        same_order = other_text == text
+        same_set = sorted(other_text.splitlines()) == sorted(text.splitlines())
         print('same order, byte equal:', same_order)
         print('same set of lines:', same_set)
         if not same_set:
             rc = 1
     else:
-        print('paper 7 list: not given (pass the vsr_exact json)')
+        print('missing-types list: not given (pass the vsr_exact json)')
     sys.exit(rc)
 
 main()

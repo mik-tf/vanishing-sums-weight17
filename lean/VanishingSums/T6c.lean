@@ -5,7 +5,7 @@ import VanishingSums.Cert
 import VanishingSums.T6
 
 /-!
-# M4, item T6c: raw-candidate chunks tile the full raw list
+# Item T6c: raw-candidate chunks tile the full raw list
 
 If the chunk units of a group tile as `cTile` demands (which `planOK` checks), the union of
 `rawChunk` over the units is the full raw candidate list `rawChunk … 0 BIG 0 BIG` (equal to the

@@ -3,7 +3,7 @@ import VanishingSums.Defs
 import VanishingSums.Reduction
 
 /-!
-# M2 toy check: no minimal vanishing sum of weight 4 (via `mann_reduction'`).
+# Toy check: no minimal vanishing sum of weight 4 (via `mann_reduction'`).
 -/
 
 namespace VanishingSums

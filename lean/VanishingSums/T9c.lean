@@ -12,10 +12,9 @@ import VanishingSums.T7d
 import VanishingSums.T9b
 
 /-!
-# M4, item T9c: the assembly lemma `weight_step`
+# Item T9c: the assembly lemma `weight_step`
 
-(`research/vanishing-sums/m4-design.md`, Section 1.3 and Section 9 item 4; `t7-strategy.md`,
-Section 5.)  `weight_step` turns the Boolean facts of one weight (plan, tuple jobs, candidate
+`weight_step` turns the Boolean facts of one weight (plan, tuple jobs, candidate
 jobs, soundness jobs, lower-class check, coverage) plus the completeness of the lower weights
 into `SoundL`, `CompleteW` and the side facts (`0 ∈ l`, entries `< N17`) of the class list
 `Cw.map (unpack w)`.  T7' (`tupJob_complete`) is the explicit hypothesis `T7Prop`.
@@ -159,7 +158,7 @@ def SoundL (ζ : ℂ) (L : List (List Nat)) (w : Nat) : Prop :=
 def CompleteW (ζ : ℂ) (L : List (List Nat)) (w : Nat) : Prop :=
   ∀ s : Multiset ℂ, IsMinimalVanishing s → weight s = w → ∃ l ∈ L, RotEquiv (ofExps ζ l) s
 
-/-- T7' (`t7-strategy.md` Section 5.2), the explicit hypothesis of `weight_step`. -/
+/-- T7', the explicit hypothesis of `weight_step`. -/
 def T7Prop : Prop :=
   ∀ (ζ : ℂ) (hζ : IsPrimitiveRoot ζ N17) (w : ℕ) (hw3 : 3 ≤ w) (hw : w ≤ 17)
     (Lp : List (Nat × List (List Nat))) (Cs : Nat → Nat → List Nat → List (List Nat))

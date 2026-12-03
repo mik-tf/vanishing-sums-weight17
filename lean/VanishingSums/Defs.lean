@@ -8,9 +8,8 @@ import VanishingSums.Data.C17
 Definitions only (split from Statement.lean 2026-11-27). Compiles against Mathlib v4.36.0 (fc4f59e5).
 The development is complete: every theorem of `Statement.lean` is proved without `sorry`, and
 `classes17Packed` is the generated data literal `Data.C17`. See the Reproducibility section of the paper.
-Plan: `research/vanishing-sums/lean-plan-2026-11-27.md`.
 
-Definitions follow Christie, Dykema and Klep (arXiv 2008.11268, Section 2) and paper 7
+Definitions follow Christie, Dykema and Klep (arXiv 2008.11268, Section 2) and the missing-types paper [Per26]
 (Section 2): a sum is a finite multiset of complex roots of unity (repeats allowed), weight is
 its cardinality, minimal means vanishing with no proper nonempty vanishing subsum, and classes
 are taken up to rotation only (Galois conjugates are different classes).
@@ -42,7 +41,7 @@ def IsSorou (s : Multiset ℂ) : Prop := ∀ z ∈ s, IsRootOfUnity z
 /-- Weight = number of terms, counted with multiplicity. -/
 def weight (s : Multiset ℂ) : ℕ := Multiset.card s
 
-/-- Minimal vanishing ([CDK, Section 2]; paper 7, Section 2): a nonempty sorou with value 0
+/-- Minimal vanishing ([CDK, Section 2]; [Per26], Section 2): a nonempty sorou with value 0
 such that no proper nonempty sub-multiset has value 0. -/
 def IsMinimalVanishing (s : Multiset ℂ) : Prop :=
   IsSorou s ∧ s ≠ 0 ∧ s.sum = 0 ∧

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M4 piece generator. Reads gen output (gen_wNN.out), writes piece files (one decide +kernel
+"""Piece generator. Reads gen output (gen_wNN.out), writes piece files (one decide +kernel
 theorem each) under OUT. usage: mkcert.py GEN_OUT W OUT [params]   (W >= 3; W2 is hand written)
 Writes OUT/W{W}.lean and OUT/W{W}/{Data,Chk,Grp*,T*,Keys,K*,S*,Plan,Cov*,Canon*}.lean (lake modules
 VSCert.W{W}...). Params: T=60 cover=1000 gt=100000 ctheo=60 ..."""

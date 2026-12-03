@@ -3,7 +3,7 @@ import VanishingSums.Defs
 import VanishingSums.Search
 
 /-!
-# M3, lemma T4 (`research/vanishing-sums/m3-design.md`, Section 3)
+# Lemma T4
 
 `msortD` sorts by key and drops duplicate keys. Proved (for `l.length ≤ 2 ^ 64`, the number of
 merge rounds `msortD` runs; the merge fuel `2 * l.length + 1` is always enough):

@@ -1,9 +1,9 @@
 import VanishingSums.Search
 
 /-!
-# M4: certificate functions (core Lean, imports `Search` only)
+# Certificate functions (core Lean, imports `Search` only)
 
-Design: `research/vanishing-sums/m4-design.md`, Section 1.2. Every function is structural
+Every function is structural
 recursion or a fold, so the kernel evaluates it (`decide +kernel`).
 
 Data convention (unpack unchanged): `unpack w (pack l) = l.reverse`, so the packed natural of the
