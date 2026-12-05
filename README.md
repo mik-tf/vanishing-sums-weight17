@@ -2,7 +2,7 @@
 
 Author: Michaël Perreault
 
-Version 1.0.4, 2026-12-03.
+Version 1.0.5, 2026-12-05.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663507.svg)](https://doi.org/10.5281/zenodo.24663507)
 
