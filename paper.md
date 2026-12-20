@@ -2,7 +2,7 @@
 title: "A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete"
 description: "We prove in Lean 4 that the 8260 minimal vanishing sums of roots of unity of weight 17, found by an exact search in a companion paper, are the complete list up to rotation, two more than the expansion of the earlier conjectural list. The Lean kernel checks the proof using only the standard axioms, and the archive holds the Lean development of the proof and its build scripts."
 author: "Michaël Perreault"
-date: "2026-12-05"
+date: "2026-12-20"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -12,9 +12,13 @@ date_footer: "YYYY-MM-DD"
 header_title: "Verified vanishing sums of weight 17"
 ---
 
-**Abstract.** A vanishing sum of roots of unity is minimal if no proper nonempty subsum vanishes. Christie, Dykema and Klep [CDK] classify these sums by hand up to weight 16, and list weights 17 to 21 by a floating point search that they call conjectural. Our earlier paper [Per26] gives an exact search that finds 8260 rotation classes at weight 17, against 8258 from the expansion of their 51 weight 17 types (computed in [Per26]; the count 8260 at weight 17 was reported earlier, without proof, in [WDR]). We state in Lean 4 with Mathlib that this list is complete at weight 17: every minimal vanishing sum of weight 17 is a rotation of one of 8260 listed sums, and these are pairwise distinct and minimal. For each weight 2 to 16 the kernel proves the search's list sound and complete; distinctness, and so the exact count, is proved at weight 17 only. The statement `weight17_count` is proved with the three standard axioms of Lean (Section 2), with no `sorry` and no `native_decide`. The proof has three parts. Six reduction statements, from Proposition 2.3 of [CDK], Mann's theorem and Proposition 3 of [Per26], are proved. A search program written in Lean is proved to implement the four steps of [Per26]. The kernel then checks the search against the list. We also correct one hypothesis in Lemma 2 of [Per26], which does not affect its results. Version 1.0.5 corrects two statements of version 1.0.4; see the Version history.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** A vanishing sum of roots of unity is minimal if no proper nonempty subsum vanishes. Christie, Dykema and Klep [CDK] classify these sums by hand up to weight 16, and list weights 17 to 21 by a floating point search that they call conjectural. Our earlier paper [Per26] gives an exact search that finds 8260 rotation classes at weight 17, against 8258 from the expansion of their 51 weight 17 types (computed in [Per26]; the count 8260 at weight 17 was reported earlier, without proof, in [WDR]). We state in Lean 4 with Mathlib that this list is complete at weight 17: every minimal vanishing sum of weight 17 is a rotation of one of 8260 listed sums, and these are pairwise distinct and minimal. For each weight 2 to 16 the kernel proves the search's list sound and complete; distinctness, and so the exact count, is proved at weight 17 only. The statement `weight17_count` is proved with the three standard axioms of Lean (Section 2), with no `sorry` and no `native_decide`. The proof proves six reduction statements (Proposition 2.3 of [CDK], Mann's theorem, Proposition 3 of [Per26]), verifies a Lean search implementing the four steps of [Per26], and checks the list in the kernel; we also correct one hypothesis in Lemma 2 of [Per26] without affecting its results. The contribution lies in kernel-checked certainty at weight 17 and in the first Lean 4 / Mathlib formalization of Mann's theorem and this reduction-and-search architecture.
 
 **Keywords.** Vanishing sums of roots of unity; cyclotomic relations; formal verification; Lean 4; Mathlib.
+
+*Version 1.1, 2026-12-20. DOI: https://doi.org/10.5281/zenodo.24663507. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -26,15 +30,17 @@ In our earlier paper [Per26] we gave an exact search, built only from Mann's the
 
 **Result.** `weight17_count` has a proof checked by the Lean kernel (`lean/VanishingSums/Statement.lean`). There are exactly 8260 rotation classes of minimal vanishing sums of weight 17. A search of Mathlib (commit fc4f59e), public Lean, Rocq and Isabelle code on GitHub (30 November 2026) and the Lean Zulip archive (to 25 October 2026) found no formalised classification of minimal vanishing sums and no form of Mann's theorem (Section 6).
 
-**Contents.** Section 2 quotes the Lean statement and says what a reader must trust. Section 3 gives the architecture. Section 4 corrects [Per26]. Section 5 gives the build and its cost. Section 6 is prior work. Section 7 gives code and data.
+**Contents.** Section 2 quotes the Lean statement and says what a reader must trust. Section 3 gives the architecture. Section 4 corrects [Per26]. Section 5 gives the build and its cost. Section 6 is prior work. Section 7 gives concluding remarks. Section 8 gives code and data.
 
 # The formal statement {#sec.statement}
 
 This section quotes the Lean statement of the result and says what a reader must trust; it uses only Mathlib. The definitions (file `Defs.lean`) are the following.
 
 ```lean
-def IsRootOfUnity (z : ℂ) : Prop := ∃ n : ℕ, 0 < n ∧ z ^ n = 1
-def IsSorou (s : Multiset ℂ) : Prop := ∀ z ∈ s, IsRootOfUnity z
+def IsRootOfUnity (z : ℂ) : Prop :=
+  ∃ n : ℕ, 0 < n ∧ z ^ n = 1
+def IsSorou (s : Multiset ℂ) : Prop :=
+  ∀ z ∈ s, IsRootOfUnity z
 def weight (s : Multiset ℂ) : ℕ := Multiset.card s
 
 def IsMinimalVanishing (s : Multiset ℂ) : Prop :=
@@ -49,7 +55,7 @@ def ofExps (ζ : ℂ) (l : List ℕ) : Multiset ℂ :=
 def N17 : ℕ := 510510
 ```
 
-Here `N17`, written $N_{17}$ below, is $2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$. The list of classes is stored as packed naturals, one per class, with 17 exponents in $[0, N_{17})$ written as base $2^{19}$ digits, each class in canonical form (of the sorted exponent lists of all its rotations, the lexicographically least). `classes17` is the decoded list. The list is the data module `Data.C17` and is published with the code. SHA-256 of `classes17.txt` (one class per line, as written by `code/sha_check.py`): `20bfffc66e5b87e2248ebe9424b7e248a1f6ea40ecdb13684f0b3af6c426e689`.
+Here `N17`, written $N_{17}$ below, is $2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$. The list of classes is stored as packed naturals, one per class, with 17 exponents in $[0, N_{17})$ written as base $2^{19}$ digits, each class in canonical form (of the sorted exponent lists of all its rotations, the lexicographically least). `classes17` is the decoded list. The list is the data module `Data.C17` and is published with the code. SHA-256 of `classes17.txt` (one class per line, as written by `code/sha_check.py`): 20bfffc66e5b87e2248ebe9424b7e248 a1f6ea40ecdb13684f0b3af6c426e689.
 
 The headline theorem is the following. It does not mention the data.
 
@@ -58,7 +64,8 @@ theorem weight17_count :
     ∃ L : List (Multiset ℂ), L.length = 8260 ∧
       (∀ s ∈ L, IsMinimalVanishing s ∧ weight s = 17) ∧
       L.Pairwise (fun s t => ¬ RotEquiv s t) ∧
-      ∀ s : Multiset ℂ, IsMinimalVanishing s → weight s = 17 →
+      ∀ s : Multiset ℂ,
+        IsMinimalVanishing s → weight s = 17 →
         ∃ t ∈ L, RotEquiv t s
 ```
 
@@ -79,14 +86,18 @@ label: PROVED
 
 ```lean
 theorem classes17_length : classes17.length = 8260
-theorem classes17_sound (ζ : ℂ) (hζ : IsPrimitiveRoot ζ N17) :
+theorem classes17_sound (ζ : ℂ)
+    (hζ : IsPrimitiveRoot ζ N17) :
     ∀ l ∈ classes17, IsMinimalVanishing (ofExps ζ l) ∧
       weight (ofExps ζ l) = 17
-theorem classes17_distinct (ζ : ℂ) (hζ : IsPrimitiveRoot ζ N17) :
+theorem classes17_distinct (ζ : ℂ)
+    (hζ : IsPrimitiveRoot ζ N17) :
     classes17.Pairwise
       (fun l l' => ¬ RotEquiv (ofExps ζ l) (ofExps ζ l'))
-theorem classes17_complete (ζ : ℂ) (hζ : IsPrimitiveRoot ζ N17) :
-    ∀ s : Multiset ℂ, IsMinimalVanishing s → weight s = 17 →
+theorem classes17_complete (ζ : ℂ)
+    (hζ : IsPrimitiveRoot ζ N17) :
+    ∀ s : Multiset ℂ,
+      IsMinimalVanishing s → weight s = 17 →
       ∃ l ∈ classes17, RotEquiv (ofExps ζ l) s
 ```
 
@@ -128,6 +139,8 @@ Running this function in Lean's evaluator (outside the kernel) gives the class c
 | S7 | completeness of the search at weight $w$ from completeness at lower weights (P4a, P4b, P3b, S3, S6) |
 | S8 | glue: `classes17_sound`, `classes17_distinct`, `classes17_complete`, `classes17_length` from S3 to S7 and the kernel checks |
 
+: Correctness theorems S1 to S8 proved in Lean for the verified search and certificate glue.
+
 All eight are proved. The main theorem of the search: if the list for each weight $c<w$ contains a rotation of every minimal vanishing sum of weight $c$, and all its elements are minimal vanishing, then the output of the search at weight $w$ is minimal vanishing, in canonical form, and contains a rotation of every minimal vanishing sum of weight $w$. Induction from weight 2 to 17 then gives the four data theorems.
 
 ## The kernel certificate {#sec.cert}
@@ -150,7 +163,9 @@ Memory is the binding limit. The kernel's caches grow by about 80 to 100 MB per 
 | 16 | 2886 | 11970 |
 | 17 | 8260 | 35838 |
 
-(Class and tuple counts are those of the evaluator run. At weight 17 the class count is a theorem; below it the lists are certified sound and complete. The tuple counts are not theorems.)
+: Class counts for weights 13 to 17 and accepted tuples from the evaluator run.
+
+Class and tuple counts above are those of the evaluator run. The class count at weight 17 is a kernel theorem; below weight 17 the lists are certified sound and complete without kernel distinctness, and the tuple counts are not formal theorems.
 
 # A correction to [Per26] {#sec.erratum}
 
@@ -189,6 +204,8 @@ This section says how to rebuild the proof and rerun the checks, and what they c
 | 16 | 3088.0 + 424.0 | 56:03 | 11.9 |
 | 17 | 11055.7 + 1248.3 | 3:19:23 | 13.2 |
 
+: Per-weight standalone build cost (CPU seconds, wall-clock upper bound, and peak resident memory) for VSCert modules at weights 3 and 5 to 17.
+
 The rows sum to 19,142 CPU seconds (about 5.3 CPU hours). They cover each weight on its own and do not add up to the 6.2 CPU hours of the first full build, which includes the `VanishingSums` modules and the final modules. The two figures cover different runs and were not reconciled.
 
 # Prior work {#sec.prior}
@@ -206,6 +223,12 @@ The closest related work is the Zenodo record of Ward, Daugherty and Ryan [WDR].
 A search of the public Lean Zulip archive (every topic, messages to 25 October 2026) for vanishing sums, sums of roots of unity, Mann's theorem, Lam and Leung, Christie and Dykema, and the weight 17 count found no earlier formalisation or discussion of this classification. We make no priority claim. The contribution is the formal proof, not the count.
 
 Related but different work: proof complexity of vanishing sums as a knapsack generalisation, Bonacina, Galesi and Lauria [BGL23], with no proof assistant.
+
+# Concluding remarks {#sec.concluding}
+
+This work establishes formal certainty for the classification of minimal vanishing sums of roots of unity of weight 17. The headline theorem `weight17_count` in Lean 4 and Mathlib proves that there are exactly 8260 rotation classes, extending the hand-proved classification up to weight 16 of [CDK] by a single weight. This result certifies the count previously reported provisionally without proof in [WDR] and obtained via an unverified exact search in [Per26], replacing trust in search code with a kernel-checked proof using only the three standard axioms of Lean (`propext`, `Classical.choice`, `Quot.sound`, with no `sorry` and no `native_decide`). The mathematical contribution lies in formal certainty for the complete weight-17 enumeration, complementing the structural reduction of Mann's theorem with a kernel-checked classification.
+
+The formal-methods contributions and trust boundary are strictly defined. We provide the first Lean 4 / Mathlib formalization of Mann's theorem (`mann_reduction`) and [CDK, Proposition 2.3], a completeness statement ranging over all complex roots of unity rather than only $\mu_{510510}$, and a kernel-scale certification architecture combining rotation hints, piece splitting across 458 modules, and a proved partition cover. For weights 2 to 16, the kernel certifies soundness and completeness of the search lists (`cert_2` to `cert_16`) without proving pairwise distinctness; exact distinctness and count are kernel theorems at weight 17 only. The weight 18 to 21 enumerations of [Per26] lie outside this formalization.
 
 # Code and data {#sec.code}
 
@@ -237,7 +260,7 @@ Claude (Anthropic) was used in November and December 2026, under the author's di
 
 [Man65] H. B. Mann, "On linear relations between roots of unity", Mathematika 12 (1965), 107-117, https://doi.org/10.1112/S0025579300005210.
 
-[ML38606] Mathlib contributors, "feat: preparation for Vanishing Sum of Roots of Unity", pull request 38606, leanprover-community/mathlib4, opened 2026-04-28, open on 2026-11-28, https://github.com/leanprover-community/mathlib4/pull/38606
+[ML38606] Mathlib contributors, "feat: preparation for Vanishing Sum of Roots of Unity", mathlib4 PR 38606 (opened 2026-04-28, open on 2026-11-28). https://github.com/leanprover-community/mathlib4/pull/38606
 
 [Per26] M. Perreault, 2026, "Missing types in the conjectural classification of minimal vanishing sums of roots of unity of weights 17 to 21", Zenodo, concept DOI https://doi.org/10.5281/zenodo.24562183, version 1.0.2 https://doi.org/10.5281/zenodo.24577538.
 
@@ -248,6 +271,8 @@ Claude (Anthropic) was used in November and December 2026, under the author's di
 [Zbl26] zblore, "Butson's prime divisibility theorem, in Lean", GitHub repository zblore/butson-hadamard-lean, commit fc604cc55d9e4b70ac409469c5c13032f7f3888b (2026-11-23), accessed 2026-12-02, https://github.com/zblore/butson-hadamard-lean
 
 # Version history {#sec.history .unnumbered}
+
+**Version 1.1 (20 December 2026).** Added the canonical Page-1 author/ORCID line and Version/DOI metadata line, Pandoc captions for all three tables, and a Concluding remarks section stating the mathematical scope, formal-methods contributions, and exact formalization boundary explicitly; rebuilt the PDF. No Lean file, theorem statement, proof, or class count changes.
 
 **Version 1.0.5 (5 December 2026).** Two statements about the work of others are corrected. The number 4857: version 1.0.4 gave it in the introduction beside the hand proof of [CDK] for weights up to 16, as if [CDK] had counted 4857 classes; [CDK] list types and give no count of sums, and 4857 is the total of the per-weight counts that [Per26] obtains by writing those types out as sums, which the evaluator run of Section 3 gives again. The per-weight counts through weight 16: version 1.0.4 called them the counts of the list of [CDK] as reproduced in [Per26]; they are the counts that [Per26] obtains by expanding the types listed in [CDK]. Both sentences now say so. Version 1.0.3 was not published on its own: the public versions are 1.0, 1.0.1, 1.0.2 and 1.0.4, and the changes listed under version 1.0.3 first became public with version 1.0.4. No mathematical result and no class count changes.
 

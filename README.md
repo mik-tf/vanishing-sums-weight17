@@ -1,8 +1,8 @@
 # A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete
 
-Author: Michaël Perreault
+Author: Michaël Perreault (Independent researcher, ORCID https://orcid.org/0009-0003-0017-7658)
 
-Version 1.0.5, 2026-12-05.
+Version 1.1, 2026-12-20.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663507.svg)](https://doi.org/10.5281/zenodo.24663507)
 
